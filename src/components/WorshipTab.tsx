@@ -176,12 +176,12 @@ export const WorshipTab: React.FC<WorshipTabProps> = ({ step, onChangeStep, onOp
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-              <div className="mb-2.5 flex items-center justify-between gap-2">
+            <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white p-4">
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-1.5">
                 <span className="rounded-md bg-[#FACC15] px-2.5 py-0.5 text-[12px] font-extrabold text-[#0F172A]">
                   Putaran {activeRoundData.round} · {activeRoundData.theme}
                 </span>
-                <span className="t-meta font-semibold">{activeRoundData.source}</span>
+                <span className="t-meta break-words font-semibold">{activeRoundData.source}</span>
               </div>
               <p className="font-arabic my-3 rounded-lg border border-[#E2E8F0] bg-[#FFFEFA] px-3.5 py-3 text-[1.65rem] text-[#0F172A]">
                 {activeRoundData.arabic}

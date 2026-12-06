@@ -201,25 +201,27 @@ export const PrayerCard: React.FC<{
   highlight?: boolean;
 }> = ({ prayer, highlight = false }) => (
   <div
-    className={`rounded-xl border p-4 ${
+    className={`overflow-hidden rounded-xl border p-4 ${
       highlight ? 'border-[#FDE047] bg-[#FEFCE8]' : 'border-[#E2E8F0] bg-white'
     }`}
   >
-    <div className="mb-3 flex items-start justify-between gap-2">
-      <h3 className="t-h3">{prayer.title}</h3>
+    <div className="mb-3 space-y-1.5">
+      <h3 className="t-h3 break-words">{prayer.title}</h3>
       {prayer.source && (
-        <span className="t-label shrink-0 rounded-md bg-[#F1F5F9] px-2 py-0.5 normal-case tracking-normal text-[#334155]">
+        <span className="inline-block max-w-full break-words rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[11px] font-semibold leading-snug text-[#475569]">
           {prayer.source}
         </span>
       )}
     </div>
-    <p className="font-arabic mb-3 rounded-lg border border-[#E2E8F0]/80 bg-white px-3.5 py-3 text-[1.65rem] font-medium text-[#0F172A]">
+    <p className="font-arabic mb-3 break-words rounded-lg border border-[#E2E8F0]/80 bg-white px-3.5 py-3 text-[1.65rem] font-medium text-[#0F172A]">
       {prayer.arabic}
     </p>
-    <p className="mb-1.5 text-[14px] font-semibold leading-relaxed text-[#0F172A]">{prayer.latin}</p>
-    <p className="t-body text-[#334155]">“{prayer.translation}”</p>
+    <p className="mb-1.5 break-words text-[14px] font-semibold leading-relaxed text-[#0F172A]">
+      {prayer.latin}
+    </p>
+    <p className="t-body break-words text-[#334155]">“{prayer.translation}”</p>
     {prayer.note && (
-      <p className="t-meta mt-3 border-t border-[#E2E8F0] pt-2.5">{prayer.note}</p>
+      <p className="t-meta mt-3 break-words border-t border-[#E2E8F0] pt-2.5">{prayer.note}</p>
     )}
   </div>
 );
