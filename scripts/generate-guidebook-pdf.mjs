@@ -160,7 +160,7 @@ const tocItems = [
   { label: 'Bab 2 · Menu Rencana (Checklist, Keuangan, Jadwal & Alat)', page: 6 },
   { label: '    2A. Checklist Dokumen, Barang & Timeline', page: 7, sub: true },
   { label: '    2B. Kalkulator Biaya, Nabung, Pengeluaran & Kurs SAR', page: 8, sub: true },
-  { label: '    2C. Jadwal Itinerary, Oleh-oleh, Kiblat & Belanja', page: 9, sub: true },
+  { label: '    2C. Jadwal Itinerary, Oleh-oleh, Kiblat & Produk Umroh', page: 9, sub: true },
   { label: 'Bab 3 · Menu Ibadah (Miqat, Tawaf, Sa’i & Tahallul Offline)', page: 10 },
   { label: 'Bab 4 · Menu Panduan (Ebook 13 Bab, Peta Alur & Template)', page: 12 },
   { label: 'Bab 5 · Profil, Install ke HP, Catatan Doa & Backup Data', page: 14 },
@@ -1162,7 +1162,7 @@ const html = `<!doctype html>
     topics: [
       'Bagian 2A · Checklist Dokumen (17), Barang (32) & Timeline (25)',
       'Bagian 2B · Kalkulator Biaya, Nabung, Pengeluaran & Kurs SAR',
-      'Bagian 2C · Jadwal Itinerary, Daftar Oleh-oleh, Kiblat & Belanja',
+      'Bagian 2C · Jadwal Itinerary, Daftar Oleh-oleh, Kiblat & Produk Umroh',
     ],
   })}
 

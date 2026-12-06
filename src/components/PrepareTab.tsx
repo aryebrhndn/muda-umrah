@@ -950,6 +950,14 @@ const ProductsPanel: React.FC = () => {
 
   return (
     <div className="space-y-3">
+      <div className="rounded-xl border border-[#FDE047] bg-[#FEFCE8] px-4 py-3">
+        <div className="t-label text-[#854D0E]">Perlengkapan Pilihan · {RECOMMENDED_PRODUCTS.length} Item</div>
+        <h2 className="t-h2 mt-0.5">Rekomendasi Produk Umroh</h2>
+        <p className="t-meta mt-0.5 text-[#1E293B]">
+          Daftar perlengkapan praktis dalam 4 kategori. Ketuk tombol <strong>Cari</strong> untuk membuka pencarian di Shopee.
+        </p>
+      </div>
+
       <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5">
         {PRODUCT_CATEGORIES.map((c) => {
           const count = RECOMMENDED_PRODUCTS.filter((p) => p.category === c).length;

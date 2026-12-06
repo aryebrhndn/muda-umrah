@@ -199,29 +199,54 @@ export const ProgressBar: React.FC<{
 export const PrayerCard: React.FC<{
   prayer: PrayerBlock;
   highlight?: boolean;
-}> = ({ prayer, highlight = false }) => (
+  roleLabel?: string;
+}> = ({ prayer, highlight = false, roleLabel }) => (
   <div
-    className={`overflow-hidden rounded-xl border p-4 ${
+    className={`overflow-hidden rounded-2xl border ${
       highlight ? 'border-[#FDE047] bg-[#FEFCE8]' : 'border-[#E2E8F0] bg-white'
     }`}
   >
-    <div className="mb-3 space-y-1.5">
+    <div
+      className={`border-b px-4 py-3 ${
+        highlight ? 'border-[#FDE047]/80 bg-[#FEF9C3]/60' : 'border-[#E2E8F0] bg-[#F8FAFC]'
+      }`}
+    >
+      {roleLabel && (
+        <div className="t-label mb-1 text-[#854D0E]">{roleLabel}</div>
+      )}
       <h3 className="t-h3 break-words">{prayer.title}</h3>
       {prayer.source && (
-        <span className="inline-block max-w-full break-words rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[11px] font-semibold leading-snug text-[#475569]">
+        <span className="mt-1.5 inline-block max-w-full break-words rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[11px] font-semibold leading-snug text-[#475569]">
           {prayer.source}
         </span>
       )}
     </div>
-    <p className="font-arabic mb-3 break-words rounded-lg border border-[#E2E8F0]/80 bg-white px-3.5 py-3 text-[1.65rem] font-medium text-[#0F172A]">
-      {prayer.arabic}
-    </p>
-    <p className="mb-1.5 break-words text-[14px] font-semibold leading-relaxed text-[#0F172A]">
-      {prayer.latin}
-    </p>
-    <p className="t-body break-words text-[#334155]">“{prayer.translation}”</p>
-    {prayer.note && (
-      <p className="t-meta mt-3 break-words border-t border-[#E2E8F0] pt-2.5">{prayer.note}</p>
-    )}
+
+    <div className="space-y-3 p-4">
+      <p className="font-arabic break-words rounded-xl border border-[#E2E8F0] bg-white px-4 py-3.5 text-[1.68rem] font-medium text-[#0F172A]">
+        {prayer.arabic}
+      </p>
+
+      <div className="space-y-2">
+        <div>
+          <div className="t-label mb-0.5 text-[#64748B]">Bacaan Latin</div>
+          <p className="break-words text-[14.5px] font-semibold leading-relaxed text-[#0F172A]">
+            {prayer.latin}
+          </p>
+        </div>
+
+        <div>
+          <div className="t-label mb-0.5 text-[#64748B]">Arti</div>
+          <p className="t-body break-words text-[#334155]">“{prayer.translation}”</p>
+        </div>
+      </div>
+
+      {prayer.note && (
+        <div className="rounded-xl border border-[#99F6E4] bg-[#F0FDF9] px-3.5 py-2.5">
+          <div className="t-label mb-0.5 text-[#0F766E]">Catatan Praktis</div>
+          <p className="t-meta break-words text-[#1E293B]">{prayer.note}</p>
+        </div>
+      )}
+    </div>
   </div>
 );

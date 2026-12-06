@@ -100,7 +100,7 @@ export const UI_TEXT: Record<
       itinerary: 'Itinerary',
       souvenirs: 'Oleh-oleh',
       qibla: 'Kiblat',
-      products: 'Belanja',
+      products: 'Rekomendasi Produk Umroh',
     },
     worship: {
       title: 'Ibadah Umrah',
@@ -168,7 +168,7 @@ export const UI_TEXT: Record<
       itinerary: 'Itinerari',
       souvenirs: 'Buah Tangan',
       qibla: 'Kiblat',
-      products: 'Produk',
+      products: 'Rekomendasi Produk Umroh',
     },
     worship: {
       title: 'Ibadah Umrah',
@@ -236,7 +236,7 @@ export const UI_TEXT: Record<
       itinerary: 'Itinerary',
       souvenirs: 'Souvenirs',
       qibla: 'Qibla',
-      products: 'Gear',
+      products: 'Umrah Product Picks',
     },
     worship: {
       title: 'Umrah Worship',
