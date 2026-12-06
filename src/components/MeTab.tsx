@@ -1,8 +1,11 @@
 import React, { useRef, useState } from 'react';
 import {
+  AlertTriangle,
+  BookOpenText,
   Check,
   Download,
   NotebookPen,
+  RotateCcw,
   Smartphone,
   Trash2,
   Upload,
@@ -11,6 +14,7 @@ import { UI_TEXT } from '../data/i18n';
 import { PwaInstallState } from '../hooks/usePwaInstall';
 import { useAppStore } from '../store/useAppStore';
 import { Lang, ProfileSubView } from '../types';
+import { GuidebookModal } from './GuidebookModal';
 import { FlatRow, SectionLabel, SubPageHeader } from './ui';
 
 interface ProfileViewProps {
@@ -90,11 +94,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   onClose,
   pwaInstall,
 }) => {
-  const { state, setLang, exportJson, importJson } = useAppStore();
+  const { state, setLang, exportJson, importJson, resetAllData } = useAppStore();
   const t = UI_TEXT[state.lang].profile;
   const fileRef = useRef<HTMLInputElement>(null);
   const [backupMsg, setBackupMsg] = useState<string | null>(null);
   const [installHint, setInstallHint] = useState<string | null>(null);
+  const [guidebookOpen, setGuidebookOpen] = useState(false);
+  const [resetModalOpen, setResetModalOpen] = useState(false);
 
   if (subView === 'notes') return <NotesView title={t.notes} onBack={() => onChangeSubView('root')} />;
 
@@ -199,8 +205,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </div>
         </section>
 
-        {/* Personal Notes */}
+        {/* Guidebook & Personal Notes */}
         <div className="divide-y divide-[#E2E8F0] overflow-hidden rounded-xl border border-[#E2E8F0]">
+          <FlatRow
+            icon={<BookOpenText className="h-4 w-4" />}
+            title={t.guidebookTitle}
+            meta={t.guidebookMeta}
+            badge="PDF"
+            onClick={() => setGuidebookOpen(true)}
+          />
           <FlatRow
             icon={<NotebookPen className="h-4 w-4" />}
             title={t.notes}
@@ -209,14 +222,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           />
         </div>
 
-        {/* Data Backup */}
-        <section>
+        {/* Data Backup & Reset */}
+        <section className="space-y-2.5">
           <SectionLabel>{t.backup}</SectionLabel>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={handleExport}
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white py-2.5 text-[12.5px] font-bold text-[#334155]"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white py-2.5 text-[13px] font-bold text-[#0F172A] active:bg-[#F8FAFC]"
             >
               <Download className="h-4 w-4" />
               {t.exportJson}
@@ -224,16 +237,81 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white py-2.5 text-[12.5px] font-bold text-[#334155]"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white py-2.5 text-[13px] font-bold text-[#0F172A] active:bg-[#F8FAFC]"
             >
               <Upload className="h-4 w-4" />
               {t.importJson}
             </button>
             <input ref={fileRef} type="file" accept="application/json" onChange={handleImport} className="hidden" />
           </div>
-          {backupMsg && <p className="mt-2 text-center text-[12px] font-semibold text-[#334155]">{backupMsg}</p>}
+
+          <button
+            type="button"
+            onClick={() => setResetModalOpen(true)}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#FECACA] bg-[#FEF2F2] py-2.5 text-[13px] font-extrabold text-[#B91C1C] active:bg-[#FEE2E2]"
+          >
+            <RotateCcw className="h-4 w-4" />
+            {t.resetData}
+          </button>
+
+          {backupMsg && (
+            <p className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-center text-[12.5px] font-bold text-[#0F172A]">
+              {backupMsg}
+            </p>
+          )}
         </section>
       </div>
+
+      <GuidebookModal open={guidebookOpen} onClose={() => setGuidebookOpen(false)} />
+
+      {/* Confirmation Modal for Reset All Data */}
+      {resetModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reset-modal-title"
+          onClick={() => setResetModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/50 p-4 backdrop-blur-md"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[380px] rounded-2xl border-2 border-[#0F172A] bg-white p-5"
+          >
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]">
+                <AlertTriangle className="h-5 w-5" />
+              </span>
+              <h2 id="reset-modal-title" className="t-h1">
+                {t.resetConfirmTitle}
+              </h2>
+            </div>
+
+            <p className="t-body mt-3 text-[#334155]">{t.resetConfirmDesc}</p>
+
+            <div className="mt-5 grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => setResetModalOpen(false)}
+                className="rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] py-2.5 text-[13.5px] font-extrabold text-[#0F172A] active:bg-[#E2E8F0]"
+              >
+                {t.resetCancel}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  resetAllData();
+                  setResetModalOpen(false);
+                  setBackupMsg(t.resetDone);
+                  setTimeout(() => setBackupMsg(null), 3000);
+                }}
+                className="rounded-xl border border-[#991B1B] bg-[#DC2626] py-2.5 text-[13.5px] font-extrabold text-white active:bg-[#B91C1C]"
+              >
+                {t.resetConfirmBtn}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -11,6 +11,8 @@ export interface EbookChapter {
   numberLabel: string;
   title: string;
   subtitle?: string;
+  summary: string;
+  image: string;
   roadmapStep?: number; // 1..10
   blocks: EbookBlock[];
 }
@@ -20,19 +22,20 @@ export interface RoadmapStep {
   title: string;
   summary: string;
   chapterId: string;
+  image: string;
 }
 
 export const ROADMAP_STEPS: RoadmapStep[] = [
-  { step: 1, title: 'Urus Paspor', summary: 'Minimal 2 kata, masa berlaku > 6 bulan', chapterId: 'ch-2' },
-  { step: 2, title: 'Waktu, Rute & Budget', summary: 'Pilih musim, Madinah/Makkah dulu, hitung biaya', chapterId: 'ch-3' },
-  { step: 3, title: 'Beli Tiket Pesawat', summary: 'Pantau promo 2–3 bulan sebelum berangkat', chapterId: 'ch-4' },
-  { step: 4, title: 'Booking Hotel', summary: 'Wajib terdaftar di Nusuk · 1 visa = 1 bed', chapterId: 'ch-5' },
-  { step: 5, title: 'Urus Visa & Siskopatuh', summary: 'Lewat provider resmi, syarat paspor + tiket + hotel', chapterId: 'ch-6' },
-  { step: 6, title: 'Pesan Transportasi', summary: 'Sewa mobil 3 rute sekaligus + minta Tafweej H-3', chapterId: 'ch-7' },
-  { step: 7, title: 'Packing Perlengkapan', summary: 'Dokumen wajib di tas selempang kabin', chapterId: 'ch-8' },
-  { step: 8, title: 'Siapkan Dana', summary: 'Cash Riyal + kartu debit VISA aktif luar negeri', chapterId: 'ch-9' },
-  { step: 9, title: 'Selama di Tanah Suci', summary: 'Bandara → hotel → ibadah → Raudhah → pulang', chapterId: 'ch-10' },
-  { step: 10, title: 'Laksanakan Ibadah Umrah', summary: 'Ihram → Tawaf → Sa’i → Tahallul', chapterId: 'ch-11' },
+  { step: 1, title: 'Urus Paspor', summary: 'Minimal 2 kata, masa berlaku > 6 bulan', chapterId: 'ch-2', image: '/guide-illustrations/ch-2.jpg' },
+  { step: 2, title: 'Waktu, Rute & Budget', summary: 'Pilih musim, Madinah/Makkah dulu, hitung biaya', chapterId: 'ch-3', image: '/guide-illustrations/ch-3.jpg' },
+  { step: 3, title: 'Beli Tiket Pesawat', summary: 'Pantau promo 2–3 bulan sebelum berangkat', chapterId: 'ch-4', image: '/guide-illustrations/ch-4.jpg' },
+  { step: 4, title: 'Booking Hotel', summary: 'Wajib terdaftar di Nusuk · 1 visa = 1 bed', chapterId: 'ch-5', image: '/guide-illustrations/ch-5.jpg' },
+  { step: 5, title: 'Urus Visa & Siskopatuh', summary: 'Lewat provider resmi, syarat paspor + tiket + hotel', chapterId: 'ch-6', image: '/guide-illustrations/ch-6.jpg' },
+  { step: 6, title: 'Pesan Transportasi', summary: 'Sewa mobil 3 rute sekaligus + minta Tafweej H-3', chapterId: 'ch-7', image: '/guide-illustrations/ch-7.jpg' },
+  { step: 7, title: 'Packing Perlengkapan', summary: 'Dokumen wajib di tas selempang kabin', chapterId: 'ch-8', image: '/guide-illustrations/ch-8.jpg' },
+  { step: 8, title: 'Siapkan Dana', summary: 'Cash Riyal + kartu debit VISA aktif luar negeri', chapterId: 'ch-9', image: '/guide-illustrations/ch-9.jpg' },
+  { step: 9, title: 'Selama di Tanah Suci', summary: 'Bandara → hotel → ibadah → Raudhah → pulang', chapterId: 'ch-10', image: '/guide-illustrations/ch-10.jpg' },
+  { step: 10, title: 'Laksanakan Ibadah Umrah', summary: 'Ihram → Tawaf → Sa’i → Tahallul', chapterId: 'ch-11', image: '/guide-illustrations/ch-11.jpg' },
 ];
 
 export const EBOOK_CHAPTERS: EbookChapter[] = [
@@ -41,6 +44,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     numberLabel: 'Pengantar',
     title: 'Kenapa Umrah Mandiri di Usia Muda?',
     subtitle: 'Memulai perjalanan ke Baitullah tanpa harus menunggu tua atau bingung soal biaya',
+    summary: 'Alasan kuat merencanakan umrah mandiri lebih awal dan cara memakai panduan ini.',
+    image: '/guide-illustrations/ch-0.jpg',
     blocks: [
       {
         type: 'quote',
@@ -71,6 +76,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     id: 'ch-1',
     numberLabel: 'Bab 1',
     title: 'Kenalan dengan Umrah Mandiri',
+    summary: 'Perbedaan gaya Hemat vs Santai, legalitas visa Nusuk & Siskopatuh, dan potensi hemat biaya.',
+    image: '/guide-illustrations/ch-1.jpg',
     blocks: [
       {
         type: 'paragraph',
@@ -103,6 +110,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     id: 'ch-2',
     numberLabel: 'Bab 2',
     title: 'Urus Paspor Dulu, Jangan Nanti',
+    summary: 'Syarat M-Paspor, aturan minimal 2 kata pada nama, dan cek masa berlaku > 6 bulan.',
+    image: '/guide-illustrations/ch-2.jpg',
     roadmapStep: 1,
     blocks: [
       {
@@ -135,6 +144,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     id: 'ch-3',
     numberLabel: 'Bab 3',
     title: 'Tentukan Waktu, Rute & Budget',
+    summary: 'Perbandingan musim berangkat, rute Madinah vs Makkah dulu, serta tips direct vs transit.',
+    image: '/guide-illustrations/ch-3.jpg',
     roadmapStep: 2,
     blocks: [
       {
@@ -169,6 +180,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     id: 'ch-4',
     numberLabel: 'Bab 4',
     title: 'Strategi Tiket Pesawat',
+    summary: '4 trik berburu tiket promo CGK/KUL dan mengenal bandara Madinah & Jeddah.',
+    image: '/guide-illustrations/ch-4.jpg',
     roadmapStep: 3,
     blocks: [
       {
@@ -200,6 +213,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     id: 'ch-5',
     numberLabel: 'Bab 5',
     title: 'Booking Hotel Madinah & Makkah',
+    summary: 'Syarat hotel resmi Nusuk (1 visa = 1 bed) dan strategi pilih area Ring 1 vs Ring 2.',
+    image: '/guide-illustrations/ch-5.jpg',
     roadmapStep: 4,
     blocks: [
       {
@@ -223,6 +238,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     id: 'ch-6',
     numberLabel: 'Bab 6',
     title: 'Visa Umrah & Siskopatuh',
+    summary: '5 langkah urus visa lewat PPIU resmi, estimasi biaya, dan cara cek keaslian QR visa.',
+    image: '/guide-illustrations/ch-6.jpg',
     roadmapStep: 5,
     blocks: [
       {
@@ -251,6 +268,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     id: 'ch-7',
     numberLabel: 'Bab 7',
     title: 'Transportasi Umrah Mandiri',
+    summary: 'Opsi sewa mobil 3 rute, Kereta Cepat Haramain (HHR), Careem, dan wajib surat Tafweej H-3.',
+    image: '/guide-illustrations/ch-7.jpg',
     roadmapStep: 6,
     blocks: [
       {
@@ -278,6 +297,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     id: 'ch-8',
     numberLabel: 'Bab 8',
     title: 'Packing & Perlengkapan Efisien',
+    summary: 'Pembagian tas selempang, kabin & bagasi agar ringkas, aman, dan muat oleh-oleh pulang.',
+    image: '/guide-illustrations/ch-8.jpg',
     roadmapStep: 7,
     blocks: [
       {
@@ -304,6 +325,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     id: 'ch-9',
     numberLabel: 'Bab 9',
     title: 'Dana & Metode Pembayaran',
+    summary: 'Kombinasi uang tunai Riyal (SAR), dana darurat, dan kartu debit VISA aktif luar negeri.',
+    image: '/guide-illustrations/ch-9.jpg',
     roadmapStep: 8,
     blocks: [
       {
@@ -330,6 +353,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     id: 'ch-10',
     numberLabel: 'Bab 10',
     title: 'Step-by-Step Selama Perjalanan',
+    summary: 'Alur nyata dari H-1 terbang, tiba di Saudi, izin Raudhah Nusuk, hingga isi ALL Indonesia.',
+    image: '/guide-illustrations/ch-10.jpg',
     roadmapStep: 9,
     blocks: [
       {
@@ -358,6 +383,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     id: 'ch-11',
     numberLabel: 'Bab 11',
     title: 'Panduan Praktis Ibadah Umrah',
+    summary: 'Ringkasan 4 rukun utama (Ihram, Tawaf 7 putaran, Sa’i 7 lintasan, Tahallul) yang tenang.',
+    image: '/guide-illustrations/ch-11.jpg',
     roadmapStep: 10,
     blocks: [
       {
@@ -385,6 +412,8 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
     id: 'ch-12',
     numberLabel: 'Bab 12',
     title: 'Lampiran: Template Chat & Aplikasi',
+    summary: '4 template pesan WhatsApp transport siap salin, 11 aplikasi wajib Saudi, dan tips area hotel.',
+    image: '/guide-illustrations/ch-12.jpg',
     blocks: [
       {
         type: 'heading',

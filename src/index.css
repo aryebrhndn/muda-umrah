@@ -48,6 +48,61 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Consistent 6-Tier Minimalist Typography Scale */
+.t-display {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #0F172A;
+}
+
+.t-h1 {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #0F172A;
+}
+
+.t-h2 {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #0F172A;
+}
+
+.t-h3 {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0F172A;
+}
+
+.t-body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #1E293B;
+}
+
+.t-meta {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.t-label {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
 /* Safe area padding for iOS Home Screen PWA */
 .pb-safe {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));

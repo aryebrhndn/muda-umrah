@@ -73,22 +73,20 @@ export const WorshipTab: React.FC<WorshipTabProps> = ({ step, onChangeStep, onOp
           <>
             <div className="grid grid-cols-1 gap-2.5">
               {MIQAT_DATA.routes.map((r) => (
-                <div key={r.route} className="rounded-xl border border-[#E2E8F0] bg-white p-3.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                    {r.route}
-                  </div>
-                  <div className="mt-0.5 text-[14px] font-extrabold text-[#0F172A]">{r.place}</div>
-                  <p className="mt-1 text-[13px] leading-relaxed text-[#475569]">{r.detail}</p>
+                <div key={r.route} className="rounded-xl border border-[#E2E8F0] bg-white p-4">
+                  <div className="t-label">{r.route}</div>
+                  <div className="t-h2 mt-1">{r.place}</div>
+                  <p className="t-body mt-1.5 text-[#334155]">{r.detail}</p>
                 </div>
               ))}
             </div>
 
             <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-              <div className="mb-3 text-[13px] font-bold text-[#0F172A]">4 Langkah Ihram</div>
-              <ol className="space-y-2.5 text-[13px] leading-relaxed text-[#334155]">
+              <div className="t-h3 mb-3">4 Langkah Ihram</div>
+              <ol className="t-body space-y-2.5">
                 {MIQAT_DATA.steps.map((s, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#FACC15] text-[11px] font-extrabold text-[#0F172A]">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#FACC15] text-[12px] font-extrabold text-[#0F172A]">
                       {idx + 1}
                     </span>
                     <span>{s}</span>
@@ -179,25 +177,25 @@ export const WorshipTab: React.FC<WorshipTabProps> = ({ step, onChangeStep, onOp
             </div>
 
             <div className="rounded-xl border border-[#E2E8F0] bg-white p-4">
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="rounded-md bg-[#FACC15] px-2 py-0.5 text-[11px] font-extrabold text-[#0F172A]">
+              <div className="mb-2.5 flex items-center justify-between gap-2">
+                <span className="rounded-md bg-[#FACC15] px-2.5 py-0.5 text-[12px] font-extrabold text-[#0F172A]">
                   Putaran {activeRoundData.round} · {activeRoundData.theme}
                 </span>
-                <span className="text-[11px] font-semibold text-[#64748B]">{activeRoundData.source}</span>
+                <span className="t-meta font-semibold">{activeRoundData.source}</span>
               </div>
-              <p className="font-arabic my-3 rounded-lg border border-[#E2E8F0] bg-[#FFFEFA] px-3 py-3 text-[1.6rem] text-[#0F172A]">
+              <p className="font-arabic my-3 rounded-lg border border-[#E2E8F0] bg-[#FFFEFA] px-3.5 py-3 text-[1.65rem] text-[#0F172A]">
                 {activeRoundData.arabic}
               </p>
-              <p className="mb-1.5 text-[13px] font-semibold leading-relaxed text-[#334155]">
+              <p className="mb-1.5 text-[14px] font-semibold leading-relaxed text-[#0F172A]">
                 {activeRoundData.latin}
               </p>
-              <p className="text-[13px] leading-relaxed text-[#475569]">“{activeRoundData.translation}”</p>
-              <p className="mt-2.5 border-t border-[#E2E8F0] pt-2 text-[12px] text-[#64748B]">
+              <p className="t-body text-[#334155]">“{activeRoundData.translation}”</p>
+              <p className="t-meta mt-3 border-t border-[#E2E8F0] pt-2.5">
                 {activeRoundData.extra}
               </p>
             </div>
 
-            <p className="rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-[12px] leading-relaxed text-[#475569]">
+            <p className="t-meta rounded-xl border border-[#E2E8F0] bg-white px-4 py-3">
               {TAWAF_DATA.disclaimer}
             </p>
 

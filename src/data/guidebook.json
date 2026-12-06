@@ -1,0 +1,356 @@
+{
+  "meta": {
+    "appName": "Muda Umrah",
+    "title": "Buku Panduan Penggunaan Aplikasi",
+    "subtitle": "Panduan Lengkap, Sederhana, dan Nyaman Dibaca untuk Calon Jamaah & Keluarga",
+    "version": "Edisi 1.0",
+    "updatedAt": "Desember 2026",
+    "pdfFileName": "Buku-Panduan-Muda-Umrah.pdf",
+    "pdfPath": "/guidebook-muda-umrah.pdf"
+  },
+  "intro": {
+    "greeting": "Assalamu'alaikum Warahmatullahi Wabarakatuh,",
+    "summary": "Muda Umrah adalah aplikasi pendamping perjalanan umrah mandiri yang ringan dan mudah digunakan. Seluruh panduan persiapan, hitung biaya, checklist barang, hingga bacaan doa Tawaf & Sa'i sudah tersedia lengkap di satu tempat.",
+    "highlights": [
+      {
+        "title": "Tanpa Daftar Akun & Tanpa Password",
+        "desc": "Langsung bisa dipakai begitu dibuka. Tidak perlu repot membuat akun, mengingat kata sandi, atau login berulang kali."
+      },
+      {
+        "title": "Bisa Dipakai Tanpa Sinyal Internet (Offline)",
+        "desc": "Setelah dipasang di layar HP, panduan ibadah, doa-doa, dan checklist tetap bisa dibuka di dalam Masjidil Haram walau tidak ada kuota."
+      },
+      {
+        "title": "Data Pribadi Tersimpan Aman di HP Sendiri",
+        "desc": "Catatan tabungan, pengeluaran, dan titipan doa hanya tersimpan di perangkat Bapak/Ibu sendiri dan dapat dicadangkan (backup) kapan saja."
+      }
+    ]
+  },
+  "navigationOverview": {
+    "title": "Mengenal Tampilan Utama Aplikasi",
+    "lead": "Agar tidak bingung saat pertama kali membuka aplikasi, cukup kenali 2 bagian utama di layar HP Anda: 4 Menu Utama di bagian bawah, dan 1 Tombol Profil di pojok kanan atas.",
+    "topBarNote": "Pojok Kanan Atas — Ikon Orang (Profil & Pengaturan): untuk memasang aplikasi ke layar HP, memilih bahasa, menulis catatan doa pribadi, menyimpan backup data, dan membuka kembali buku panduan ini.",
+    "screenshot": {
+      "src": "/guidebook-shots/beranda.png",
+      "caption": "Contoh tampilan layar utama aplikasi Muda Umrah di HP"
+    },
+    "bottomTabs": [
+      {
+        "num": "1",
+        "name": "Beranda",
+        "short": "Ringkasan Harian",
+        "desc": "Halaman depan yang menampilkan ringkasan tabungan, checklist, jadwal terdekat, dan tombol cepat menuju fitur penting."
+      },
+      {
+        "num": "2",
+        "name": "Rencana",
+        "short": "Persiapan & Keuangan",
+        "desc": "Pusat persiapan sebelum berangkat: checklist dokumen & koper, hitung biaya, tabungan, pengeluaran, jadwal, oleh-oleh, kiblat, dan belanja."
+      },
+      {
+        "num": "3",
+        "name": "Ibadah",
+        "short": "Panduan di Tanah Suci",
+        "desc": "Urutan 4 rukun umrah (Miqat, Tawaf, Sa'i, Tahallul) dengan bacaan Arab besar, latin, arti, dan tombol penghitung putaran."
+      },
+      {
+        "num": "4",
+        "name": "Panduan",
+        "short": "Ebook 13 Bab & Template",
+        "desc": "Buku bacaan umrah mandiri dari nol (13 bab), peta 10 langkah keberangkatan, template chat WhatsApp, dan daftar aplikasi wajib di Saudi."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "beranda",
+      "chapterNum": "Bab 1",
+      "shortLabel": "Beranda",
+      "title": "Halaman Beranda",
+      "dividerSubtitle": "Pantau seluruh progres persiapan umrah dan buka fitur penting cukup dengan satu ketukan.",
+      "accent": "yellow",
+      "pdfDividerPage": 4,
+      "pdfStartPage": 5,
+      "screenshot": {
+        "src": "/guidebook-shots/beranda.png",
+        "caption": "Tampilan asli Halaman Beranda"
+      },
+      "items": [
+        {
+          "title": "Kartu Progress Nabung & Lanjut Baca",
+          "desc": "Kotak kuning besar di bagian paling atas menampilkan total tabungan yang sudah terkumpul beserta persentasenya. Ketuk kotak ini untuk langsung mencatat setoran baru. Di bawahnya terdapat strip gelap bertuliskan 'Lanjut Baca' yang langsung membuka bab Ebook terakhir yang belum selesai dibaca."
+        },
+        {
+          "title": "4 Kotak Ringkasan Langsung",
+          "desc": "Menampilkan angka terbaru secara otomatis tanpa perlu menghitung manual: (1) Checklist — jumlah item persiapan yang sudah dicentang, (2) Ibadah — angka putaran Tawaf & lintasan Sa'i aktif, (3) Pengeluaran — total belanja dalam Rupiah dan Riyal (SAR), serta (4) Kurs & Kiblat — nilai tukar 1 SAR aktif."
+        },
+        {
+          "title": "4 Tombol Akses Cepat",
+          "desc": "Tersedia 4 tombol jalan pintas dalam satu baris: Biaya (kalkulator biaya umrah), Kiblat (kompas arah Ka'bah), Catatan (catatan & doa titipan pribadi), dan Oleh-oleh (daftar belanja untuk keluarga)."
+        },
+        {
+          "title": "Agenda Terdekat & Layanan WhatsApp",
+          "desc": "Bagian 'Agenda Terdekat' menampilkan jadwal kegiatan perjalanan berikutnya yang belum selesai. Di bagian paling bawah terdapat 3 tombol layanan WhatsApp (Transport, Muthowif, Visa Umrah) jika Bapak/Ibu ingin bertanya langsung via WhatsApp."
+        }
+      ],
+      "steps": [
+        "Buka aplikasi, Anda akan langsung masuk ke halaman Beranda.",
+        "Ketuk kartu mana saja untuk langsung berpindah ke fitur terkait.",
+        "Ketuk ikon orang di pojok kanan atas kapan saja untuk membuka Profil & Pengaturan."
+      ],
+      "tip": "Tips Nyaman: Tidak perlu menghafal letak semua menu. Hampir semua fitur yang paling sering dipakai sudah bisa dibuka langsung dari halaman Beranda."
+    },
+    {
+      "id": "rencana-checklist",
+      "chapterNum": "Bab 2A",
+      "shortLabel": "Checklist",
+      "title": "Menu Rencana: Checklist Persiapan",
+      "dividerSubtitle": "Pastikan tidak ada paspor, visa, obat pribadi, atau langkah penting yang terlewat.",
+      "accent": "teal",
+      "pdfDividerPage": 6,
+      "pdfStartPage": 7,
+      "screenshot": {
+        "src": "/guidebook-shots/checklist.png",
+        "caption": "Tampilan asli Menu Rencana · Checklist Dokumen"
+      },
+      "items": [
+        {
+          "title": "1. Checklist Dokumen (17 Item Bawaan)",
+          "desc": "Mencakup Dokumen Wajib (paspor masa berlaku > 6 bulan, visa umrah, e-ticket PP, bukti hotel, buku kuning vaksin, KK, KTP, buku nikah), Keuangan (kartu debit VISA, uang tunai SAR, dana darurat), serta Booking & Transport (konfirmasi hotel, transport, surat Tafweej, kontak driver)."
+        },
+        {
+          "title": "2. Checklist Barang / Packing (32 Item Bawaan)",
+          "desc": "Dikelompokkan rapi menjadi 5 kategori: Pakaian & Ibadah (ihram, mukena, sandal, sajadah), Mandi & Kesehatan (obat pribadi, vitamin, sunblock, sabun tanpa parfum), Elektronik (power bank di kabin, adaptor kaki tiga), Masak & Hemat, serta Koper & Tas."
+        },
+        {
+          "title": "3. Timeline Persiapan (25 Langkah Terjadwal)",
+          "desc": "Panduan waktu persiapan yang tersusun mundur mulai dari H-6 Bulan (urus paspor & vaksin), H-4 Bulan (tiket pesawat), H-3 Bulan (hotel terdaftar Nusuk), H-2 Bulan (visa & Siskopatuh), H-1 Bulan (tukar Riyal), H-1 Minggu (minta Tafweej & cek Raudhah), hingga H-1 Hari sebelum terbang."
+        }
+      ],
+      "steps": [
+        "Ketuk menu 'Rencana' di bar bawah, lalu pilih tab 'Checklist'.",
+        "Pilih salah satu sub-menu: Dokumen, Barang, atau Timeline.",
+        "Ketuk kotak di sebelah kiri setiap item untuk memberi tanda centang selesai.",
+        "Ingin menambahkan barang sendiri (misal: obat rutin khusus)? Ketuk '+ Tambah' di sebelah kanan nama kategori, ketik namanya, lalu ketuk 'Simpan'.",
+        "Gunakan tombol panah melingkar (Reset) di kanan atas bila ingin mengulang semua centang dari awal."
+      ],
+      "tip": "Tips Penting: Simpan seluruh dokumen wajib (paspor, visa, tiket, kartu bank) di dalam tas selempang kecil yang selalu menempel di badan, bukan di koper bagasi."
+    },
+    {
+      "id": "rencana-keuangan",
+      "chapterNum": "Bab 2B",
+      "shortLabel": "Keuangan",
+      "title": "Menu Rencana: Keuangan & Tabungan",
+      "dividerSubtitle": "Hitung estimasi biaya, pantau tabungan bulanan, catat pengeluaran, dan ubah kurs Riyal dengan mudah.",
+      "accent": "teal",
+      "pdfDividerPage": 6,
+      "pdfStartPage": 8,
+      "screenshot": {
+        "src": "/guidebook-shots/keuangan.png",
+        "caption": "Tampilan asli Menu Rencana · Kalkulator Biaya"
+      },
+      "items": [
+        {
+          "title": "1. Kalkulator Biaya",
+          "desc": "Pilih jumlah jamaah (1 sampai 6 orang), lalu isi estimasi tiket pesawat PP, tarif & jumlah malam hotel Madinah serta Makkah, visa, transportasi, makan harian, dan oleh-oleh. Aplikasi otomatis menghitung Total Biaya dan Biaya Per Orang. Ketuk tombol 'Jadikan Target Nabung' agar hasilnya langsung masuk ke menu Tabungan."
+        },
+        {
+          "title": "2. Tabungan (Nabung)",
+          "desc": "Atur Target Biaya, Saldo Awal, dan rencana Nabung per Bulan. Aplikasi otomatis menghitung perkiraan berapa bulan lagi hingga siap berangkat. Setiap kali menabung, masukkan nominalnya di bagian 'Catat Setoran Tabungan' lalu ketuk tombol '+'."
+        },
+        {
+          "title": "3. Catatan Pengeluaran",
+          "desc": "Catat pengeluaran selama persiapan maupun di Arab Saudi dalam mata uang SAR (Riyal) atau IDR (Rupiah). Pilih salah satu dari 8 kategori (Dokumen & Visa, Tiket, Hotel, Transportasi, Makan & Minum, Belanja & Oleh-oleh, Ibadah & Sumbangan, Lainnya). Total otomatis dikonversi keduanya."
+        },
+        {
+          "title": "4. Kurs SAR (Konverter Mata Uang)",
+          "desc": "Ubah angka nilai tukar 1 SAR sesuai kurs terkini (bawaan Rp 4.350). Ketik angka di kolom SAR atau IDR untuk langsung melihat hasil tukarnya, atau cukup ketuk daftar cepat 10, 50, 100, 500, dan 1.000 SAR saat sedang berbelanja di Tanah Suci."
+        }
+      ],
+      "steps": [
+        "Buka menu 'Rencana' lalu pilih segmen 'Keuangan'.",
+        "Mulai dari sub-menu 'Biaya' untuk menghitung perkiraan anggaran keluarga Anda.",
+        "Ketuk 'Jadikan Target Nabung' agar target tabungan terisi otomatis tanpa mengetik ulang.",
+        "Saat sudah di Madinah atau Makkah, gunakan sub-menu 'Kurs SAR' dan 'Pengeluaran' untuk memantau belanja harian."
+      ],
+      "tip": "Tips Praktis: Saat menawar belanjaan di pasar Madinah atau Makkah, cukup buka sub-menu 'Kurs SAR' — tidak perlu sinyal internet untuk menghitung konversi Riyal ke Rupiah."
+    },
+    {
+      "id": "rencana-jadwal-alat",
+      "chapterNum": "Bab 2C",
+      "shortLabel": "Jadwal & Alat",
+      "title": "Menu Rencana: Jadwal & Alat Bantu",
+      "dividerSubtitle": "Catat agenda harian, daftar oleh-oleh untuk keluarga, kompas arah kiblat, dan perlengkapan umrah.",
+      "accent": "teal",
+      "pdfDividerPage": 6,
+      "pdfStartPage": 9,
+      "screenshot": {
+        "src": "/guidebook-shots/kiblat.png",
+        "caption": "Tampilan asli Menu Rencana · Kompas Arah Kiblat"
+      },
+      "items": [
+        {
+          "title": "1. Jadwal Perjalanan (Itinerary)",
+          "desc": "Tambahkan kegiatan perjalanan lengkap dengan tanggal dan jam (misalnya: jam terbang, jadwal ziarah Raudhah, atau jam penjemputan driver). Daftar otomatis diurutkan berdasarkan tanggal & waktu, dan bisa dicentang bila sudah terlaksana."
+        },
+        {
+          "title": "2. Daftar Oleh-oleh",
+          "desc": "Tulis nama oleh-oleh (misal: Kurma Ajwa, Air Zamzam, Sajadah), jumlah (Qty), serta nama penerima/catatan. Ketuk kotak centang setelah barang dibeli agar tidak ada keluarga atau tetangga yang terlewat."
+        },
+        {
+          "title": "3. Kompas Arah Kiblat (Aktif / Mati)",
+          "desc": "Menampilkan derajat arah Ka'bah (bawaan 295° untuk Jakarta). Ketuk tombol kuning 'Aktifkan GPS & Kompas' untuk menyalakan sensor, lalu putar HP mendatar hingga lingkaran menyala kuning. Setelah selesai, ketuk tombol 'Matikan GPS & Kompas' agar hemat baterai."
+        },
+        {
+          "title": "4. Rekomendasi Belanja Perlengkapan (82 Produk)",
+          "desc": "Berisi 82 daftar perlengkapan bermanfaat dalam 4 kategori: Masak & Dapur (24), Laundry & Pakaian (12), Perlengkapan Ibadah (21), serta Koper & Penerbangan (25). Ketuk tombol 'Cari' untuk langsung membuka pencarian produk di Shopee."
+        }
+      ],
+      "steps": [
+        "Di menu 'Rencana', pilih 'Jadwal' untuk mengelola Itinerary dan daftar Oleh-oleh.",
+        "Pilih 'Alat' untuk membuka Kompas Kiblat atau daftar Rekomendasi Belanja.",
+        "Untuk Kompas Kiblat, pastikan posisi HP datar dan jauh dari benda logam atau casing magnet agar lebih akurat."
+      ],
+      "tip": "Tips Keluarga: Isi daftar Oleh-oleh sejak masih di Indonesia supaya saat di Tanah Suci Bapak/Ibu bisa fokus beribadah tanpa bingung mengingat pesanan kerabat."
+    },
+    {
+      "id": "ibadah",
+      "chapterNum": "Bab 3",
+      "shortLabel": "Ibadah",
+      "title": "Menu Ibadah (Panduan Offline)",
+      "dividerSubtitle": "Pendamping 4 rukun umrah lengkap dengan tulisan Arab jelas dan penghitung putaran otomatis.",
+      "accent": "yellow",
+      "pdfDividerPage": 10,
+      "pdfStartPage": 11,
+      "screenshot": {
+        "src": "/guidebook-shots/ibadah.png",
+        "caption": "Tampilan asli Menu Ibadah · Penghitung & Doa Tawaf"
+      },
+      "items": [
+        {
+          "title": "Langkah 1 — Miqat & Ihram",
+          "desc": "Menjelaskan lokasi Miqat sesuai rute perjalanan (Masjid Bir Ali bila ke Madinah dulu, atau Yalamlam/Qarnul Manazil di pesawat bila langsung ke Jeddah), 4 langkah persiapan ihram, serta bacaan Niat Umrah dan Talbiyah lengkap dengan Arab, latin, dan artinya."
+        },
+        {
+          "title": "Langkah 2 — Tawaf (7 Putaran + Penghitung)",
+          "desc": "Dilengkapi penghitung putaran besar (0/7). Setiap selesai 1 putaran di garis Hajar Aswad, cukup ketuk tombol kuning '+1'. Aplikasi langsung menampilkan doa pilihan untuk putaran 1 hingga 7. Tersedia juga doa masuk masjid, doa antara Rukun Yamani–Hajar Aswad, doa di Maqam Ibrahim, dan bacaan Shalat Sunnah 2 Rakaat setelah Tawaf."
+        },
+        {
+          "title": "Langkah 3 — Sa'i (7 Lintasan Shafa–Marwah)",
+          "desc": "Dilengkapi bagan Shafa (hitungan ganjil 1, 3, 5, 7) dan Marwah (hitungan genap 2, 4, 6), pengingat area lampu hijau (pria berlari kecil), tombol penghitung '+1' yang otomatis menampilkan arah perjalanan saat ini (contoh: 'Lintasan 1: Shafa → Marwah'), serta bacaan doa Sa'i."
+        },
+        {
+          "title": "Langkah 4 — Tahallul & Doa Penutup",
+          "desc": "Menyajikan doa mencukur/memotong rambut (Tahallul) sebagai tanda selesainya ibadah umrah, doa saat meminum air Zamzam, dan doa keluar Masjidil Haram."
+        }
+      ],
+      "steps": [
+        "Ketuk menu 'Ibadah' di bar navigasi bawah.",
+        "Gunakan 4 tombol bernomor di bagian atas layar (1. Miqat, 2. Tawaf, 3. Sa'i, 4. Tahallul) atau tombol 'Lanjut' di bagian bawah setiap halaman.",
+        "Saat Tawaf atau Sa'i, ketuk tombol kuning '+1' setiap kali menyelesaikan 1 putaran/lintasan agar tidak lupa hitungan.",
+        "Ketuk tombol panah melingkar (Reset) untuk mengembalikan hitungan ke 0/7 jika ingin memulai umrah berikutnya."
+      ],
+      "tip": "Tips Khusus Orang Tua: Seluruh menu Ibadah bekerja 100% OFFLINE tanpa sinyal internet. Doa per putaran adalah pilihan dari Al-Qur'an & Hadits agar lebih khusyuk; Bapak/Ibu tetap bebas berdoa dengan bahasa Indonesia."
+    },
+    {
+      "id": "panduan-ebook",
+      "chapterNum": "Bab 4",
+      "shortLabel": "Ebook",
+      "title": "Menu Panduan (Ebook 13 Bab)",
+      "dividerSubtitle": "Pelajari langkah umrah mandiri secara bertahap dengan huruf yang dapat diperbesar.",
+      "accent": "teal",
+      "pdfDividerPage": 12,
+      "pdfStartPage": 13,
+      "screenshot": {
+        "src": "/guidebook-shots/ebook.png",
+        "caption": "Tampilan asli Menu Panduan · Daftar 13 Bab Ebook"
+      },
+      "items": [
+        {
+          "title": "1. Daftar Bab (13 Bab Berilustrasi)",
+          "desc": "Dimulai dari Pengantar hingga Bab 12 dengan ilustrasi khusus tiap bab dan ringkasan topik. Membahas tuntas legalitas umrah mandiri, paspor, rute, tiket, hotel Nusuk, visa & Siskopatuh, transportasi & Tafweej, packing, dana, hingga ibadah di Tanah Suci."
+        },
+        {
+          "title": "2. Pengatur Ukuran Tulisan (A- / A / A+)",
+          "desc": "Saat membuka isi bab, di pojok kanan atas tersedia tombol pengatur ukuran teks: A- (kecil), A (sedang), dan A+ (besar). Sangat membantu orang tua agar mata tidak cepat lelah saat membaca di layar HP."
+        },
+        {
+          "title": "3. Peta Alur (10 Langkah Visual Berilustrasi)",
+          "desc": "Menampilkan garis urutan 10 langkah besar berilustrasi dari Urus Paspor (Langkah 01) sampai Ibadah Umrah (Langkah 10). Ketuk langkah mana saja untuk langsung membaca penjelasan babnya. Langkah yang sudah ditandai selesai akan berubah warna kuning."
+        },
+        {
+          "title": "4. Template Chat & 11 Aplikasi Penting",
+          "desc": "Berisi 4 pesan WhatsApp berbahasa Inggris siap salin dengan penanda warna kuning [...] pada bagian yang perlu diganti sesuai jadwalmu, ditambah daftar 11 aplikasi wajib di Arab Saudi (Nusuk, Careem, HHR Train, Google Maps, ALL Indonesia, dll.)."
+        }
+      ],
+      "steps": [
+        "Ketuk menu 'Panduan' di bar navigasi bawah.",
+        "Pilih segmen 'Bab (13)', 'Peta Alur', atau 'Template & App' di bagian atas.",
+        "Saat membaca bab, ketuk tombol 'A+' di kanan atas bila tulisan dirasa terlalu kecil.",
+        "Setelah selesai membaca satu bab, ketuk tombol kuning 'Selesai & Lanjut' di bawah layar untuk mencatat progres dan lanjut ke bab berikutnya."
+      ],
+      "tip": "Tips Membaca: Tidak perlu selesai dalam sehari. Baca santai 1 bab setiap hari sambil menandai progresnya — aplikasi akan otomatis mengingat bab terakhir Anda."
+    },
+    {
+      "id": "profil-pengaturan",
+      "chapterNum": "Bab 5",
+      "shortLabel": "Profil",
+      "title": "Profil, Pengaturan & Keamanan Data",
+      "dividerSubtitle": "Pasang aplikasi ke layar HP, simpan titipan doa, ubah bahasa, dan amankan data pribadi Anda.",
+      "accent": "yellow",
+      "pdfDividerPage": 14,
+      "pdfStartPage": 15,
+      "screenshot": {
+        "src": "/guidebook-shots/profil.png",
+        "caption": "Tampilan asli Halaman Profil & Pengaturan"
+      },
+      "items": [
+        {
+          "title": "1. Install Aplikasi ke Layar Utama HP",
+          "desc": "Ketuk tombol kuning besar 'Install Aplikasi' agar Muda Umrah muncul seperti aplikasi biasa di layar depan HP dan dapat dibuka tanpa internet. Di HP Android (Chrome), ketuk menu titik tiga (⋮) → 'Install App / Tambah ke Layar Utama'. Di iPhone (Safari), ketuk ikon Bagikan (kotak dengan panah ke atas) → 'Tambah ke Layar Utama'."
+        },
+        {
+          "title": "2. Pilihan Bahasa (3 Bahasa)",
+          "desc": "Tersedia pilihan tampilan menu dalam Bahasa Indonesia, Bahasa Melayu, dan English. Cukup ketuk tombol bahasa yang diinginkan."
+        },
+        {
+          "title": "3. Catatan & Doa Pribadi",
+          "desc": "Ruang khusus untuk menuliskan titipan doa dari orang tua, anak, keluarga, atau teman sebelum berangkat, sehingga mudah dibuka kembali saat berdoa di depan Ka'bah atau di Raudhah."
+        },
+        {
+          "title": "4. Backup & Reset Data (Ekspor / Impor / Reset)",
+          "desc": "Seluruh data tersimpan di HP Anda sendiri. Gunakan 'Ekspor JSON' untuk menyimpan cadangan dan 'Impor JSON' untuk memulihkannya di HP baru. Bila ingin mengulang seluruh progres perjalanan dari awal, gunakan tombol 'Reset Semua Data & Progres' (tersedia konfirmasi agar tidak terhapus tidak sengaja)."
+        },
+        {
+          "title": "5. Panduan Penggunaan Aplikasi (Guidebook)",
+          "desc": "Tombol akses cepat untuk membuka kembali buku panduan ini secara interaktif di dalam layar maupun mengunduh versi PDF-nya untuk disimpan atau dicetak."
+        }
+      ],
+      "steps": [
+        "Dari halaman mana saja, ketuk ikon orang di pojok kanan atas layar.",
+        "Ketuk 'Install Aplikasi' pada penggunaan pertama agar aplikasi siap dipakai offline.",
+        "Gunakan 'Ekspor JSON' sebelum ganti HP agar seluruh data perjalanan tidak hilang.",
+        "Ketuk 'Panduan Penggunaan Aplikasi' kapan saja bila butuh melihat ulang cara pemakaian fitur."
+      ],
+      "tip": "Tips Aman: Kirimkan file hasil 'Ekspor JSON' ke WhatsApp pribadi atau anggota keluarga sebagai cadangan darurat sebelum hari keberangkatan."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Apakah aplikasi ini bisa dipakai saat di Arab Saudi tanpa paket data?",
+      "a": "Bisa. Setelah dipasang ke layar utama HP (Install Aplikasi), seluruh panduan ibadah (Miqat, Tawaf, Sa'i, Tahallul), Ebook 13 bab, checklist, kalkulator biaya, kurs SAR, dan catatan pribadi tetap bisa dibuka secara offline."
+    },
+    {
+      "q": "Apakah saya perlu membuat akun atau memasukkan email/password?",
+      "a": "Tidak perlu. Aplikasi ini langsung siap pakai tanpa registrasi dan tidak menyimpan data pribadi Anda ke server mana pun."
+    },
+    {
+      "q": "Tulisan terasa kurang besar di layar HP saya, bagaimana caranya?",
+      "a": "Di menu Panduan (Ebook) dan di jendela Panduan Penggunaan Aplikasi ini, selalu tersedia tombol 'A+' di bagian atas untuk memperbesar ukuran huruf agar nyaman dibaca."
+    },
+    {
+      "q": "Bagaimana jika saya berganti HP sebelum berangkat umrah?",
+      "a": "Buka Profil & Pengaturan di HP lama → ketuk 'Ekspor JSON' → kirim file cadangan ke HP baru → buka Profil & Pengaturan di HP baru → ketuk 'Impor JSON' lalu pilih file tersebut."
+    }
+  ]
+}

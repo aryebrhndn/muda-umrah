@@ -36,24 +36,20 @@ export const ExpensesPanel: React.FC = () => {
     <div className="space-y-4">
       <div className="rounded-xl border border-[#FDE047] bg-[#FEFCE8] p-4">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-            Total ({state.expenses.length})
-          </span>
+          <span className="t-label">Total ({state.expenses.length})</span>
           <button
             type="button"
             onClick={() => {
               setRateInput(String(state.sarRate));
               setEditingRate((v) => !v);
             }}
-            className="flex items-center gap-1 rounded-md border border-[#FDE047] bg-white px-2 py-0.5 text-[11px] font-bold text-[#334155] tabular-nums"
+            className="flex items-center gap-1 rounded-md border border-[#FDE047] bg-white px-2.5 py-1 text-[12px] font-bold text-[#0F172A] tabular-nums"
           >
-            <Settings2 className="h-3 w-3" />1 SAR = {formatIDR(state.sarRate)}
+            <Settings2 className="h-3.5 w-3.5" />1 SAR = {formatIDR(state.sarRate)}
           </button>
         </div>
-        <div className="mt-1 text-[22px] font-extrabold text-[#0F172A] tabular-nums">
-          {formatIDR(totalIdr)}
-        </div>
-        <div className="text-[13px] font-bold text-[#475569] tabular-nums">≈ {formatSAR(totalSar)}</div>
+        <div className="t-display mt-1.5 tabular-nums">{formatIDR(totalIdr)}</div>
+        <div className="t-meta mt-0.5 font-bold tabular-nums">≈ {formatSAR(totalSar)}</div>
 
         {editingRate && (
           <div className="mt-3 flex gap-2 border-t border-[#FDE047] pt-3">
@@ -175,17 +171,17 @@ export const ExpensesPanel: React.FC = () => {
             return (
               <div key={item.id} className="flex items-center justify-between gap-3 px-3.5 py-3">
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13.5px] font-bold text-[#0F172A]">{item.description}</div>
-                  <div className="mt-0.5 text-[11.5px] text-[#64748B]">
+                  <div className="t-h3 truncate">{item.description}</div>
+                  <div className="t-meta mt-0.5">
                     {item.category} · {item.date}
                   </div>
                 </div>
                 <div className="text-right tabular-nums">
-                  <div className="text-[13.5px] font-extrabold text-[#0F172A]">
+                  <div className="t-h3 font-extrabold">
                     {item.currency === 'SAR' ? formatSAR(item.amount) : formatIDR(item.amount)}
                   </div>
                   {item.currency === 'SAR' && (
-                    <div className="text-[11px] text-[#64748B]">{formatIDR(idrVal)}</div>
+                    <div className="t-meta">{formatIDR(idrVal)}</div>
                   )}
                 </div>
                 <button

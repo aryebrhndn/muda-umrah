@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Check, ExternalLink, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Check, ExternalLink, Plus, Power, PowerOff, RotateCcw, Trash2 } from 'lucide-react';
 import { UI_TEXT } from '../data/i18n';
 import { PRODUCT_CATEGORIES, RECOMMENDED_PRODUCTS } from '../data/products';
 import { formatIDR, useAppStore } from '../store/useAppStore';
@@ -802,9 +802,11 @@ const SouvenirsPanel: React.FC = () => {
 
 /* ---------- Inline Qibla Panel ---------- */
 const QiblaPanel: React.FC = () => {
+  const [isActive, setIsActive] = useState(false);
   const [qiblaBearing, setQiblaBearing] = useState<number>(295);
   const [heading, setHeading] = useState<number>(0);
-  const [status, setStatus] = useState<string>('Default 295° (Jakarta)');
+  const [status, setStatus] = useState<string>('Kompas mati · Default 295° (Jakarta)');
+  const activeRef = useRef(false);
 
   const calcQibla = (lat: number, lon: number) => {
     const kaabaLat = (21.4225 * Math.PI) / 180;
@@ -817,6 +819,9 @@ const QiblaPanel: React.FC = () => {
   };
 
   useEffect(() => {
+    activeRef.current = isActive;
+    if (!isActive) return;
+
     const onOrientation = (ev: DeviceOrientationEvent) => {
       const webkitHeading = (ev as DeviceOrientationEvent & { webkitCompassHeading?: number })
         .webkitCompassHeading;
@@ -825,43 +830,80 @@ const QiblaPanel: React.FC = () => {
     };
     window.addEventListener('deviceorientation', onOrientation, true);
     return () => window.removeEventListener('deviceorientation', onOrientation, true);
-  }, []);
+  }, [isActive]);
 
   const activateSensors = async () => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const deg = Math.round(calcQibla(pos.coords.latitude, pos.coords.longitude));
-          setQiblaBearing(deg);
-          setStatus(`Lokasi aktif · ${deg}°`);
-        },
-        () => setStatus('Izin lokasi ditolak · 295°')
-      );
-    }
+    setIsActive(true);
+    activeRef.current = true;
+    setStatus('Mengaktifkan GPS & sensor kompas...');
+
     const devOri = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
     if (typeof devOri?.requestPermission === 'function') {
       try {
         await devOri.requestPermission();
       } catch {
-        // ignore
+        // ignore permission error on unsupported browsers
       }
+    }
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          if (!activeRef.current) return;
+          const deg = Math.round(calcQibla(pos.coords.latitude, pos.coords.longitude));
+          setQiblaBearing(deg);
+          setStatus(`Kompas aktif · Lokasi ${deg}°`);
+        },
+        () => {
+          if (!activeRef.current) return;
+          setStatus(`Kompas aktif · Izin lokasi ditolak (${qiblaBearing}°)`);
+        }
+      );
+    } else {
+      setStatus(`Kompas aktif · Default ${qiblaBearing}°`);
     }
   };
 
-  const arrowDeg = (qiblaBearing - heading + 360) % 360;
-  const aligned = arrowDeg < 8 || arrowDeg > 352;
+  const deactivateSensors = () => {
+    setIsActive(false);
+    activeRef.current = false;
+    setHeading(0);
+    setStatus(`Kompas dimatikan · ${qiblaBearing}°`);
+  };
+
+  const arrowDeg = isActive ? (qiblaBearing - heading + 360) % 360 : qiblaBearing;
+  const aligned = isActive && (arrowDeg < 8 || arrowDeg > 352);
 
   return (
-    <div className="flex flex-col items-center space-y-5 rounded-xl border border-[#E2E8F0] bg-white px-4 py-8">
+    <div className="flex flex-col items-center space-y-5 rounded-xl border border-[#E2E8F0] bg-white px-4 py-7">
+      <div className="flex items-center gap-2">
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider ${
+            isActive
+              ? 'border-[#99F6E4] bg-[#F0FDF9] text-[#0F766E]'
+              : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]'
+          }`}
+        >
+          <span
+            className={`h-2 w-2 rounded-full ${isActive ? 'bg-[#0D9488]' : 'bg-[#94A3B8]'}`}
+          />
+          {isActive ? 'Sensor Aktif' : 'Sensor Mati'}
+        </span>
+      </div>
+
       <div
-        className={`relative flex h-56 w-56 items-center justify-center rounded-full border-2 ${
-          aligned ? 'border-[#FACC15] bg-[#FEFCE8]' : 'border-[#CBD5E1] bg-[#F8FAFC]'
+        className={`relative flex h-56 w-56 items-center justify-center rounded-full border-2 transition-colors ${
+          aligned
+            ? 'border-[#FACC15] bg-[#FEFCE8]'
+            : isActive
+            ? 'border-[#334155] bg-[#F8FAFC]'
+            : 'border-[#CBD5E1] bg-[#F8FAFC] opacity-75'
         }`}
       >
         <span className="absolute top-3 text-[12px] font-extrabold text-[#334155]">U</span>
-        <span className="absolute bottom-3 text-[12px] font-bold text-[#94A3B8]">S</span>
-        <span className="absolute right-3 text-[12px] font-bold text-[#94A3B8]">T</span>
-        <span className="absolute left-3 text-[12px] font-bold text-[#94A3B8]">B</span>
+        <span className="absolute bottom-3 text-[12px] font-bold text-[#64748B]">S</span>
+        <span className="absolute right-3 text-[12px] font-bold text-[#64748B]">T</span>
+        <span className="absolute left-3 text-[12px] font-bold text-[#64748B]">B</span>
 
         <div
           className="flex h-40 w-40 flex-col items-center transition-transform duration-150"
@@ -874,17 +916,29 @@ const QiblaPanel: React.FC = () => {
       </div>
 
       <div className="text-center">
-        <div className="text-[24px] font-extrabold text-[#0F172A] tabular-nums">{qiblaBearing}°</div>
-        <div className="text-[12px] font-semibold text-[#64748B]">{status}</div>
+        <div className="t-display tabular-nums">{qiblaBearing}°</div>
+        <div className="t-meta mt-1 font-semibold">{status}</div>
       </div>
 
-      <button
-        type="button"
-        onClick={activateSensors}
-        className="rounded-xl bg-[#FACC15] px-5 py-2.5 text-[13px] font-extrabold text-[#0F172A]"
-      >
-        Aktifkan GPS & Kompas
-      </button>
+      {isActive ? (
+        <button
+          type="button"
+          onClick={deactivateSensors}
+          className="flex items-center gap-2 rounded-xl border border-[#0F172A] bg-[#0F172A] px-5 py-2.5 text-[13.5px] font-extrabold text-white active:bg-[#1E293B]"
+        >
+          <PowerOff className="h-4 w-4" />
+          Matikan GPS &amp; Kompas
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={activateSensors}
+          className="flex items-center gap-2 rounded-xl border border-[#0F172A] bg-[#FACC15] px-5 py-2.5 text-[13.5px] font-extrabold text-[#0F172A] active:bg-[#EAB308]"
+        >
+          <Power className="h-4 w-4" />
+          Aktifkan GPS &amp; Kompas
+        </button>
+      )}
     </div>
   );
 };
@@ -897,38 +951,51 @@ const ProductsPanel: React.FC = () => {
   return (
     <div className="space-y-3">
       <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5">
-        {PRODUCT_CATEGORIES.map((c) => (
-          <button
-            key={c}
-            type="button"
-            onClick={() => setCat(c)}
-            className={`shrink-0 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-bold ${
-              cat === c
-                ? 'border-[#334155] bg-[#334155] text-white'
-                : 'border-[#E2E8F0] bg-white text-[#475569]'
-            }`}
-          >
-            {c}
-          </button>
-        ))}
+        {PRODUCT_CATEGORIES.map((c) => {
+          const count = RECOMMENDED_PRODUCTS.filter((p) => p.category === c).length;
+          return (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCat(c)}
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] font-bold ${
+                cat === c
+                  ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                  : 'border-[#E2E8F0] bg-white text-[#334155]'
+              }`}
+            >
+              <span>{c}</span>
+              <span
+                className={`rounded px-1.5 py-0.2 text-[11px] tabular-nums ${
+                  cat === c ? 'bg-white/20 text-[#FACC15]' : 'bg-[#F1F5F9] text-[#475569]'
+                }`}
+              >
+                {count}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       <div className="divide-y divide-[#E2E8F0] overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
-        {list.map((p) => (
+        {list.map((p, idx) => (
           <a
             key={p.id}
             href={`https://shopee.co.id/search?keyword=${encodeURIComponent(p.searchQuery)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between gap-3 px-3.5 py-3 active:bg-[#F8FAFC]"
+            className="flex items-center justify-between gap-3 px-4 py-3.5 active:bg-[#F8FAFC]"
           >
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F1F5F9] text-[12px] font-extrabold text-[#334155] tabular-nums">
+              {idx + 1}
+            </span>
             <div className="min-w-0 flex-1">
-              <div className="text-[13.5px] font-bold text-[#0F172A]">{p.name}</div>
-              <div className="text-[12px] text-[#64748B]">{p.note}</div>
+              <div className="t-h3">{p.name}</div>
+              <div className="t-meta mt-0.5">{p.note}</div>
             </div>
-            <span className="flex shrink-0 items-center gap-1 rounded-md bg-[#F1F5F9] px-2.5 py-1 text-[11px] font-bold text-[#334155]">
+            <span className="flex shrink-0 items-center gap-1 rounded-lg border border-[#FDE047] bg-[#FEFCE8] px-2.5 py-1.5 text-[12px] font-bold text-[#0F172A]">
               Cari
-              <ExternalLink className="h-3 w-3" />
+              <ExternalLink className="h-3.5 w-3.5" />
             </span>
           </a>
         ))}

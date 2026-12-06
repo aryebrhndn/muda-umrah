@@ -22,12 +22,8 @@ export const TopBar: React.FC<{
     <div className="flex min-w-0 items-center gap-3">
       {showLogo && <BrandLogo size={36} />}
       <div className="min-w-0">
-        <h1 className="truncate text-[18px] font-extrabold leading-tight tracking-tight text-[#0F172A]">
-          {title}
-        </h1>
-        {subtitle && (
-          <p className="mt-0.5 truncate text-[12px] font-semibold text-[#64748B]">{subtitle}</p>
-        )}
+        <h1 className="t-h1 truncate">{title}</h1>
+        {subtitle && <p className="t-meta mt-0.5 truncate">{subtitle}</p>}
       </div>
     </div>
     <div className="flex shrink-0 items-center gap-2">
@@ -59,7 +55,7 @@ export const SubPageHeader: React.FC<{
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
-      <h1 className="truncate text-[17px] font-extrabold text-[#0F172A]">{title}</h1>
+      <h1 className="t-h1 truncate">{title}</h1>
     </div>
     {right && <div className="shrink-0">{right}</div>}
   </header>
@@ -138,7 +134,7 @@ export const SectionLabel: React.FC<{ children: React.ReactNode; right?: React.R
   right,
 }) => (
   <div className="mb-2 flex items-center justify-between">
-    <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">{children}</h2>
+    <h2 className="t-label">{children}</h2>
     {right}
   </div>
 );
@@ -154,20 +150,20 @@ export const FlatRow: React.FC<{
   const inner = (
     <>
       {icon && (
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F1F5F9] text-[#334155]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1F5F9] text-[#0F172A]">
           {icon}
         </span>
       )}
       <div className="min-w-0 flex-1 text-left">
-        <div className="truncate text-[13.5px] font-bold text-[#0F172A]">{title}</div>
-        {meta && <div className="truncate text-[11.5px] text-[#64748B]">{meta}</div>}
+        <div className="t-h3 truncate">{title}</div>
+        {meta && <div className="t-meta truncate">{meta}</div>}
       </div>
       {badge && (
-        <span className="shrink-0 rounded-md border border-[#FDE047] bg-[#FEFCE8] px-2 py-0.5 text-[11px] font-bold text-[#334155] tabular-nums">
+        <span className="shrink-0 rounded-md border border-[#FDE047] bg-[#FEFCE8] px-2 py-0.5 text-[11px] font-extrabold text-[#0F172A] tabular-nums">
           {badge}
         </span>
       )}
-      <ChevronRight className="h-4 w-4 shrink-0 text-[#94A3B8]" />
+      <ChevronRight className="h-4 w-4 shrink-0 text-[#64748B]" />
     </>
   );
 
@@ -210,22 +206,20 @@ export const PrayerCard: React.FC<{
     }`}
   >
     <div className="mb-3 flex items-start justify-between gap-2">
-      <h3 className="text-[14px] font-bold text-[#0F172A]">{prayer.title}</h3>
+      <h3 className="t-h3">{prayer.title}</h3>
       {prayer.source && (
-        <span className="shrink-0 rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[11px] font-semibold text-[#475569]">
+        <span className="t-label shrink-0 rounded-md bg-[#F1F5F9] px-2 py-0.5 normal-case tracking-normal text-[#334155]">
           {prayer.source}
         </span>
       )}
     </div>
-    <p className="font-arabic mb-3 rounded-lg border border-[#E2E8F0]/80 bg-white px-3 py-2.5 text-[1.6rem] font-medium text-[#0F172A]">
+    <p className="font-arabic mb-3 rounded-lg border border-[#E2E8F0]/80 bg-white px-3.5 py-3 text-[1.65rem] font-medium text-[#0F172A]">
       {prayer.arabic}
     </p>
-    <p className="mb-1.5 text-[13px] font-semibold leading-relaxed text-[#334155]">{prayer.latin}</p>
-    <p className="text-[13px] leading-relaxed text-[#475569]">“{prayer.translation}”</p>
+    <p className="mb-1.5 text-[14px] font-semibold leading-relaxed text-[#0F172A]">{prayer.latin}</p>
+    <p className="t-body text-[#334155]">“{prayer.translation}”</p>
     {prayer.note && (
-      <p className="mt-2.5 border-t border-[#E2E8F0] pt-2 text-[12px] leading-relaxed text-[#64748B]">
-        {prayer.note}
-      </p>
+      <p className="t-meta mt-3 border-t border-[#E2E8F0] pt-2.5">{prayer.note}</p>
     )}
   </div>
 );

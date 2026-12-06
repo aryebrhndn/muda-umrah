@@ -100,6 +100,7 @@ interface AppStoreContextValue {
   setSaiLap: (lap: number) => void;
   exportJson: () => string;
   importJson: (raw: string) => boolean;
+  resetAllData: () => void;
 }
 
 const AppStoreContext = createContext<AppStoreContextValue | null>(null);
@@ -276,6 +277,24 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         return false;
       }
     },
+    resetAllData: () =>
+      setState((s) => ({
+        ...INITIAL_STATE,
+        lang: s.lang,
+        documents: DEFAULT_DOCUMENTS.map((d) => ({ ...d, checked: false })),
+        packing: DEFAULT_PACKING.map((p) => ({ ...p, checked: false })),
+        timeline: DEFAULT_TIMELINE.map((t) => ({ ...t, checked: false })),
+        cost: { ...DEFAULT_COST },
+        savings: {
+          ...INITIAL_STATE.savings,
+          entries: [],
+        },
+        completedChapters: [],
+        itinerary: [],
+        expenses: [],
+        notes: [],
+        souvenirs: [],
+      })),
   };
 
   return <AppStoreContext.Provider value={value}>{children}</AppStoreContext.Provider>;

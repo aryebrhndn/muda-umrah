@@ -55,10 +55,18 @@ export const UI_TEXT: Record<
       language: string;
       install: string;
       installed: string;
+      guidebookTitle: string;
+      guidebookMeta: string;
       notes: string;
       backup: string;
       exportJson: string;
       importJson: string;
+      resetData: string;
+      resetConfirmTitle: string;
+      resetConfirmDesc: string;
+      resetCancel: string;
+      resetConfirmBtn: string;
+      resetDone: string;
     };
   }
 > = {
@@ -115,10 +123,19 @@ export const UI_TEXT: Record<
       language: 'Bahasa',
       install: 'Install Aplikasi',
       installed: 'Aplikasi Terpasang',
+      guidebookTitle: 'Panduan Penggunaan Aplikasi',
+      guidebookMeta: 'Buku panduan lengkap & unduh PDF',
       notes: 'Catatan & Doa Pribadi',
-      backup: 'Backup Data',
+      backup: 'Backup & Reset Data',
       exportJson: 'Ekspor JSON',
       importJson: 'Impor JSON',
+      resetData: 'Reset Semua Data & Progres',
+      resetConfirmTitle: 'Reset Semua Data?',
+      resetConfirmDesc:
+        'Seluruh centang checklist, progres bacaan Ebook, hitungan Tawaf/Sa’i, tabungan, pengeluaran, jadwal, oleh-oleh, dan catatan doa pribadi akan dikembalikan ke awal. Disarankan Ekspor JSON terlebih dahulu.',
+      resetCancel: 'Batal',
+      resetConfirmBtn: 'Ya, Reset Semua',
+      resetDone: 'Semua data & progres berhasil direset.',
     },
   },
   ms: {
@@ -174,10 +191,19 @@ export const UI_TEXT: Record<
       language: 'Bahasa',
       install: 'Pasang Aplikasi',
       installed: 'Aplikasi Dipasang',
+      guidebookTitle: 'Panduan Penggunaan Aplikasi',
+      guidebookMeta: 'Buku panduan lengkap & muat turun PDF',
       notes: 'Nota & Doa Peribadi',
-      backup: 'Sandaran Data',
+      backup: 'Sandaran & Set Semula Data',
       exportJson: 'Eksport JSON',
       importJson: 'Import JSON',
+      resetData: 'Set Semula Semua Data',
+      resetConfirmTitle: 'Set Semula Semua Data?',
+      resetConfirmDesc:
+        'Semua tanda semakan, kemajuan bacaan Ebook, kiraan Tawaf/Sa’i, simpanan, perbelanjaan, jadual, buah tangan dan nota peribadi akan dipadam ke asal. Disyorkan Eksport JSON dahulu.',
+      resetCancel: 'Batal',
+      resetConfirmBtn: 'Ya, Set Semula',
+      resetDone: 'Semua data berjaya diset semula.',
     },
   },
   en: {
@@ -233,10 +259,19 @@ export const UI_TEXT: Record<
       language: 'Language',
       install: 'Install App',
       installed: 'App Installed',
+      guidebookTitle: 'App User Guidebook',
+      guidebookMeta: 'Full interactive guide & PDF download',
       notes: 'Personal Notes & Duas',
-      backup: 'Data Backup',
+      backup: 'Data Backup & Reset',
       exportJson: 'Export JSON',
       importJson: 'Import JSON',
+      resetData: 'Reset All Data & Progress',
+      resetConfirmTitle: 'Reset All Data?',
+      resetConfirmDesc:
+        'All checklist ticks, reading progress, Tawaf/Sa’i counters, savings, expenses, itinerary, souvenirs, and personal notes will be cleared back to defaults. Export JSON first if you want a backup.',
+      resetCancel: 'Cancel',
+      resetConfirmBtn: 'Yes, Reset All',
+      resetDone: 'All data & progress have been reset.',
     },
   },
 };
