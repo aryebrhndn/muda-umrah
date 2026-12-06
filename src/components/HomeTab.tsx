@@ -269,20 +269,20 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             {[
               {
                 label: 'Transport',
-                href: "https://wa.me/6285804037293?text=Assalamu'alaikum%2C%20saya%20dari%20Muda%20Umrah%20ingin%20tanya%20transportasi%20umrah",
+                text: "Assalamu'alaikum, saya dari Muda Umrah ingin tanya transportasi umrah",
               },
               {
                 label: 'Muthowif',
-                href: "https://wa.me/6285804037293?text=Assalamu'alaikum%2C%20saya%20dari%20Muda%20Umrah%20ingin%20booking%20muthowif",
+                text: "Assalamu'alaikum, saya dari Muda Umrah ingin booking muthowif",
               },
               {
                 label: 'Visa Umrah',
-                href: "https://wa.me/6285804037293?text=Assalamu'alaikum%2C%20saya%20dari%20Muda%20Umrah%20ingin%20urus%20visa%20umrah",
+                text: "Assalamu'alaikum, saya dari Muda Umrah ingin urus visa umrah",
               },
             ].map((srv) => (
               <a
                 key={srv.label}
-                href={srv.href}
+                href={`https://wa.me/6283101137631?text=${encodeURIComponent(srv.text)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F1F5F9] px-2 py-2.5 text-[12px] font-bold text-[#334155] active:bg-[#E2E8F0]"
