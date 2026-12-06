@@ -2,6 +2,8 @@ node_modules
 dist
 dist-ssr
 .netlify
+*.tsbuildinfo
+room-3d-builder/
 .env
 .env.*
 !.env.example
