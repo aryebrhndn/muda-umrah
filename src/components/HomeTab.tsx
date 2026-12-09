@@ -282,7 +282,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             ].map((srv) => (
               <a
                 key={srv.label}
-                href={`https://wa.me/6283101137631?text=${encodeURIComponent(srv.text)}`}
+                href={`https://wa.me/6281220201453?text=${encodeURIComponent(srv.text)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F1F5F9] px-2 py-2.5 text-[12px] font-bold text-[#334155] active:bg-[#E2E8F0]"
