@@ -307,7 +307,7 @@
       "items": [
         {
           "title": "1. Install Aplikasi ke Layar Utama HP",
-          "desc": "Ketuk tombol kuning besar 'Install Aplikasi' agar Mandiri Umrah muncul seperti aplikasi biasa di layar depan HP dan dapat dibuka tanpa internet. Di HP Android (Chrome), ketuk menu titik tiga (⋮) → 'Install App / Tambah ke Layar Utama'. Di iPhone (Safari), ketuk ikon Bagikan (kotak dengan panah ke atas) → 'Tambah ke Layar Utama'."
+          "desc": "Saat aplikasi pertama kali dibuka, muncul pop-up ajakan & panduan pasang aplikasi. Anda juga bisa mengetuk tombol kuning 'Install Aplikasi' di Profil & Pengaturan kapan saja untuk memasang langsung atau melihat panduan langkah demi langkah untuk Android (Chrome) dan iPhone (Safari)."
         },
         {
           "title": "2. Pilihan Bahasa (3 Bahasa)",

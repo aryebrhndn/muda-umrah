@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BookOpen, ClipboardList, Landmark, LayoutGrid } from 'lucide-react';
 import { EbookTab } from './components/EbookTab';
 import { HomeTab } from './components/HomeTab';
+import { INSTALL_DISMISSED_KEY, InstallPromptModal } from './components/InstallPromptModal';
 import { ProfileView } from './components/MeTab';
 import { PrepareTab } from './components/PrepareTab';
 import { WorshipTab } from './components/WorshipTab';
@@ -45,6 +46,32 @@ const AppShell: React.FC = () => {
   // Profile overlay state (replaces 5th tab)
   const [profileOpen, setProfileOpen] = useState(false);
   const [profileSub, setProfileSub] = useState<ProfileSubView>('root');
+
+  // First-load Install App popup
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (pwaInstall.isInstalled) {
+      setInstallModalOpen(false);
+      return;
+    }
+    try {
+      if (localStorage.getItem(INSTALL_DISMISSED_KEY) === '1') return;
+    } catch {
+      // ignore storage read errors
+    }
+    const timer = window.setTimeout(() => setInstallModalOpen(true), 350);
+    return () => window.clearTimeout(timer);
+  }, [pwaInstall.isInstalled]);
+
+  const dismissInstallModal = () => {
+    setInstallModalOpen(false);
+    try {
+      localStorage.setItem(INSTALL_DISMISSED_KEY, '1');
+    } catch {
+      // ignore storage write errors
+    }
+  };
 
   const openPlan = (target: PlanTarget) => {
     setProfileOpen(false);
@@ -174,6 +201,11 @@ const AppShell: React.FC = () => {
           })}
         </div>
       </nav>
+      <InstallPromptModal
+        open={installModalOpen}
+        onClose={dismissInstallModal}
+        pwaInstall={pwaInstall}
+      />
     </div>
   );
 };

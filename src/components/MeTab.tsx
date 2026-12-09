@@ -15,6 +15,7 @@ import { PwaInstallState } from '../hooks/usePwaInstall';
 import { useAppStore } from '../store/useAppStore';
 import { Lang, ProfileSubView } from '../types';
 import { GuidebookModal } from './GuidebookModal';
+import { InstallPromptModal } from './InstallPromptModal';
 import { FlatRow, SectionLabel, SubPageHeader } from './ui';
 
 interface ProfileViewProps {
@@ -98,7 +99,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const t = UI_TEXT[state.lang].profile;
   const fileRef = useRef<HTMLInputElement>(null);
   const [backupMsg, setBackupMsg] = useState<string | null>(null);
-  const [installHint, setInstallHint] = useState<string | null>(null);
+  const [installGuideOpen, setInstallGuideOpen] = useState(false);
   const [guidebookOpen, setGuidebookOpen] = useState(false);
   const [resetModalOpen, setResetModalOpen] = useState(false);
 
@@ -114,14 +115,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     if (pwaInstall.isInstalled) return;
     if (pwaInstall.canPrompt) {
       const result = await pwaInstall.triggerInstall();
-      if (result === 'accepted') setInstallHint(null);
+      if (result !== 'accepted') {
+        setInstallGuideOpen(true);
+      }
       return;
     }
-    if (pwaInstall.isIos) {
-      setInstallHint('Safari: ketuk Bagikan → Tambah ke Layar Utama.');
-    } else {
-      setInstallHint('Buka menu browser (⋮) → Install App / Tambah ke Layar Utama.');
-    }
+    setInstallGuideOpen(true);
   };
 
   const handleExport = () => {
@@ -177,11 +176,6 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </>
             )}
           </button>
-          {installHint && (
-            <p className="mt-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-center text-[12px] font-medium text-[#475569]">
-              {installHint}
-            </p>
-          )}
         </div>
 
         {/* Language Switcher */}
@@ -263,6 +257,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       </div>
 
       <GuidebookModal open={guidebookOpen} onClose={() => setGuidebookOpen(false)} />
+      <InstallPromptModal
+        open={installGuideOpen}
+        onClose={() => setInstallGuideOpen(false)}
+        pwaInstall={pwaInstall}
+        showGuideDirectly
+      />
 
       {/* Confirmation Modal for Reset All Data */}
       {resetModalOpen && (
