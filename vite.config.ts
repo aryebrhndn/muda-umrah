@@ -9,11 +9,11 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.svg', 'guidebook-muda-umrah.pdf'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.svg', 'guidebook-mandiri-umrah.pdf'],
       manifest: {
-        name: 'Muda Umrah — Panduan Umrah Mandiri',
-        short_name: 'Muda Umrah',
-        description: 'Panduan lengkap umrah mandiri: ebook, checklist, kalkulator biaya & tabungan, panduan ibadah offline.',
+        name: 'Mandiri Umrah — Panduan Umrah Pertamamu',
+        short_name: 'Mandiri Umrah',
+        description: 'Panduan langkah demi langkah untuk umrah pertamamu: ebook 13 bab, checklist, kalkulator biaya & tabungan, dan panduan ibadah offline.',
         theme_color: '#FFFFFF',
         background_color: '#FFFFFF',
         display: 'standalone',

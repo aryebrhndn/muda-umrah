@@ -69,7 +69,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
   return (
     <div>
       <TopBar
-        title="Muda Umrah"
+        title="Mandiri Umrah"
         subtitle={t.tagline}
         showLogo
         onOpenProfile={() => onOpenProfile('root')}
@@ -269,15 +269,15 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             {[
               {
                 label: 'Transport',
-                text: "Assalamu'alaikum, saya dari Muda Umrah ingin tanya transportasi umrah",
+                text: "Assalamu'alaikum, saya dari Mandiri Umrah ingin tanya transportasi umrah",
               },
               {
                 label: 'Muthowif',
-                text: "Assalamu'alaikum, saya dari Muda Umrah ingin booking muthowif",
+                text: "Assalamu'alaikum, saya dari Mandiri Umrah ingin booking muthowif",
               },
               {
                 label: 'Visa Umrah',
-                text: "Assalamu'alaikum, saya dari Muda Umrah ingin urus visa umrah",
+                text: "Assalamu'alaikum, saya dari Mandiri Umrah ingin urus visa umrah",
               },
             ].map((srv) => (
               <a

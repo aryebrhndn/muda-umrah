@@ -73,7 +73,7 @@ export const UI_TEXT: Record<
   id: {
     tabs: { home: 'Beranda', plan: 'Rencana', worship: 'Ibadah', guide: 'Panduan' },
     home: {
-      tagline: 'Umrah Mandiri',
+      tagline: 'Panduan Umrah Pertamamu',
       savingsLabel: 'Progress Nabung',
       continueRead: 'Lanjut Baca',
       readDone: 'Semua bab selesai',
@@ -141,7 +141,7 @@ export const UI_TEXT: Record<
   ms: {
     tabs: { home: 'Utama', plan: 'Rancang', worship: 'Ibadah', guide: 'Panduan' },
     home: {
-      tagline: 'Umrah Mandiri',
+      tagline: 'Panduan Umrah Pertamamu',
       savingsLabel: 'Kemajuan Simpanan',
       continueRead: 'Sambung Baca',
       readDone: 'Semua bab selesai',
@@ -209,7 +209,7 @@ export const UI_TEXT: Record<
   en: {
     tabs: { home: 'Home', plan: 'Plan', worship: 'Worship', guide: 'Guide' },
     home: {
-      tagline: 'Independent Umrah',
+      tagline: 'Your First Umrah Guide',
       savingsLabel: 'Savings Progress',
       continueRead: 'Continue',
       readDone: 'All chapters completed',

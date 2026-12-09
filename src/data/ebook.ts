@@ -68,7 +68,7 @@ export const EBOOK_CHAPTERS: EbookChapter[] = [
       },
       {
         type: 'bullets',
-        title: 'Yang Kamu Dapatkan di Aplikasi Muda Umrah',
+        title: 'Yang Kamu Dapatkan di Aplikasi Mandiri Umrah',
         items: [
           '13 Bab Panduan Lengkap: Urutan langkah menyeluruh dari legalitas, biaya, teknis Nusuk/Siskopatuh/Tafweej, hingga pulang ke Indonesia.',
           'Alat Perencanaan di Tab Rencana: Checklist dokumen & barang, kalkulator biaya & tabungan, konverter SAR, pengeluaran, kompas kiblat, dan 82 rekomendasi produk umrah.',

@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
 const dataPath = path.join(rootDir, 'src', 'data', 'guidebook.json');
-const outputPdfPath = path.join(rootDir, 'public', 'guidebook-muda-umrah.pdf');
+const outputPdfPath = path.join(rootDir, 'public', 'guidebook-mandiri-umrah.pdf');
 
 const guidebook = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
@@ -1266,7 +1266,7 @@ if (!browserPath) {
   process.exit(1);
 }
 
-const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'muda-umrah-guide-'));
+const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mandiri-umrah-guide-'));
 const tmpHtmlPath = path.join(tmpDir, 'guidebook.html');
 const tmpProfileDir = path.join(tmpDir, 'profile');
 fs.writeFileSync(tmpHtmlPath, html, 'utf8');
