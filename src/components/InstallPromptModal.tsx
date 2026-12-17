@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Compass, Download, MoreVertical, PlusSquare, Share, X } from 'lucide-react';
+import { Download, MoreVertical, Share, X } from 'lucide-react';
 import { PwaInstallState } from '../hooks/usePwaInstall';
 import { BrandLogo } from './ui';
 
@@ -19,12 +19,6 @@ export const InstallPromptModal: React.FC<InstallPromptModalProps> = ({
   showGuideDirectly = false,
 }) => {
   const [installing, setInstalling] = useState(false);
-  const [forceManual, setForceManual] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    setForceManual(showGuideDirectly || !pwaInstall.canPrompt);
-  }, [open, pwaInstall.canPrompt, showGuideDirectly]);
 
   useEffect(() => {
     if (!open) return;
@@ -44,18 +38,15 @@ export const InstallPromptModal: React.FC<InstallPromptModalProps> = ({
 
   if (!open || pwaInstall.isInstalled) return null;
 
-  const canNativeInstall = pwaInstall.canPrompt && !forceManual;
+  const canNativeInstall = !pwaInstall.isIos && pwaInstall.canPrompt;
+  const showManualSteps = pwaInstall.isIos || showGuideDirectly || !canNativeInstall;
 
   const handleInstall = async () => {
-    if (!pwaInstall.canPrompt) {
-      setForceManual(true);
-      return;
-    }
+    if (!canNativeInstall) return;
     setInstalling(true);
     try {
       const result = await pwaInstall.triggerInstall();
       if (result === 'accepted') onClose();
-      else if (result === 'unavailable') setForceManual(true);
     } finally {
       setInstalling(false);
     }
@@ -78,7 +69,7 @@ export const InstallPromptModal: React.FC<InstallPromptModalProps> = ({
             <BrandLogo size={42} />
             <div>
               <h2 id="install-modal-title" className="t-h1">
-                {pwaInstall.isIos ? 'Pasang di iPhone' : 'Pasang Aplikasi'}
+                {pwaInstall.isIos ? 'Cara Pasang di iPhone' : 'Pasang Aplikasi'}
               </h2>
               <p className="t-meta">Akses cepat &amp; bisa dipakai offline</p>
             </div>
@@ -93,79 +84,75 @@ export const InstallPromptModal: React.FC<InstallPromptModalProps> = ({
           </button>
         </div>
 
-        {/* Device-specific guidance: iOS Safari never allows JS install prompts */}
-        {!canNativeInstall && pwaInstall.isIos && (
-          <div className="mt-4 space-y-2.5 rounded-xl border border-[#FDE047] bg-[#FEFCE8] p-3.5 text-[13px] leading-snug text-[#0F172A]">
-            <div className="t-label text-[#854D0E]">Cara Pasang Lewat Safari</div>
+        {pwaInstall.isIos ? (
+          <div className="mt-4 space-y-2.5 rounded-xl border border-[#FDE047] bg-[#FEFCE8] p-3.5 text-[13px] leading-snug text-[#1E293B]">
+            <div className="t-label text-[#854D0E]">Panduan Khusus Safari iPhone</div>
             <div className="flex items-start gap-2.5">
-              <Compass className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" />
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#FACC15] text-[11px] font-extrabold text-[#0F172A]">
+                1
+              </span>
               <span>
-                Pastikan dibuka di browser <strong>Safari</strong> (bukan dari WhatsApp).
+                Ketuk ikon <Share className="mx-0.5 inline h-3.5 w-3.5 text-[#0F172A]" />{' '}
+                <strong>Bagikan</strong> di bagian bawah browser <strong>Safari</strong>.
               </span>
             </div>
             <div className="flex items-start gap-2.5 border-t border-[#FDE047]/70 pt-2">
-              <Share className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" />
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#FACC15] text-[11px] font-extrabold text-[#0F172A]">
+                2
+              </span>
               <span>
-                Ketuk ikon <strong>Bagikan</strong> di bar bawah Safari.
+                Pilih <strong>Tambah ke Layar Utama</strong>, lalu ketuk <strong>Tambah</strong>.
               </span>
             </div>
-            <div className="flex items-start gap-2.5 border-t border-[#FDE047]/70 pt-2">
-              <PlusSquare className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" />
-              <span>
-                Pilih <strong>Tambah ke Layar Utama</strong> → ketuk <strong>Tambah</strong>.
-              </span>
-            </div>
+            <p className="border-t border-[#FDE047]/70 pt-2 text-[11.5px] font-medium text-[#475569]">
+              Bila link dibuka lewat WhatsApp, buka terlebih dahulu di Safari.
+            </p>
           </div>
-        )}
-
-        {!canNativeInstall && !pwaInstall.isIos && (
-          <div className="mt-4 space-y-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-[12.5px] leading-snug text-[#1E293B]">
-            <div className="flex items-start gap-2">
-              <MoreVertical className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" />
-              <span>
-                <strong>Android (Chrome):</strong> Ketuk <strong>⋮</strong> →{' '}
-                <strong>Tambahkan ke layar utama</strong>.
-              </span>
+        ) : (
+          showManualSteps && (
+            <div className="mt-4 space-y-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-[12.5px] leading-snug text-[#1E293B]">
+              <div className="flex items-start gap-2">
+                <MoreVertical className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" />
+                <span>
+                  <strong>Android (Chrome):</strong> Ketuk <strong>⋮</strong> →{' '}
+                  <strong>Tambahkan ke layar utama</strong>.
+                </span>
+              </div>
+              <div className="flex items-start gap-2 border-t border-[#E2E8F0] pt-2">
+                <Share className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" />
+                <span>
+                  <strong>iPhone (Safari):</strong> Ketuk <strong>Bagikan</strong> →{' '}
+                  <strong>Tambah ke Layar Utama</strong>.
+                </span>
+              </div>
             </div>
-            <div className="flex items-start gap-2 border-t border-[#E2E8F0] pt-2">
-              <Share className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" />
-              <span>
-                <strong>iPhone (Safari):</strong> Ketuk <strong>Bagikan</strong> →{' '}
-                <strong>Tambah ke Layar Utama</strong>.
-              </span>
-            </div>
-          </div>
+          )
         )}
 
         <div className="mt-4 flex flex-col gap-2">
-          {canNativeInstall ? (
-            <>
-              <button
-                type="button"
-                disabled={installing}
-                onClick={handleInstall}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#0F172A] bg-[#FACC15] py-2.5 text-[14px] font-extrabold text-[#0F172A] active:bg-[#EAB308] disabled:opacity-60"
-              >
-                <Download className="h-4 w-4" />
-                {installing ? 'Memasang...' : 'Pasang Sekarang'}
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 text-[13.5px] font-extrabold text-[#475569] active:bg-[#E2E8F0]"
-              >
-                Nanti Saja
-              </button>
-            </>
-          ) : (
+          {canNativeInstall && (
             <button
               type="button"
-              onClick={onClose}
-              className="w-full rounded-xl border border-[#0F172A] bg-[#FACC15] py-2.5 text-[14px] font-extrabold text-[#0F172A] active:bg-[#EAB308]"
+              disabled={installing}
+              onClick={handleInstall}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#0F172A] bg-[#FACC15] py-2.5 text-[14px] font-extrabold text-[#0F172A] active:bg-[#EAB308] disabled:opacity-60"
             >
-              Saya Mengerti
+              <Download className="h-4 w-4" />
+              {installing ? 'Memasang...' : 'Pasang Sekarang'}
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={onClose}
+            className={`w-full rounded-xl py-2.5 text-[13.5px] font-extrabold ${
+              canNativeInstall
+                ? 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] active:bg-[#E2E8F0]'
+                : 'border border-[#0F172A] bg-[#FACC15] text-[#0F172A] active:bg-[#EAB308]'
+            }`}
+          >
+            {canNativeInstall ? 'Nanti Saja' : 'Saya Mengerti'}
+          </button>
         </div>
       </div>
     </div>
